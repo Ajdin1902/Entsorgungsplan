@@ -2,7 +2,7 @@ import copy
 
 
 def adjust_container_list(disposal_list, not_1100_cont, not_240_cont):
-
+    print("Adjusting Disposal List...\n")
     for address in disposal_list:
         streetname = next(iter(address))
         print(f"Streetname in Adjust: {streetname}")
@@ -34,6 +34,7 @@ def adjust_container_list(disposal_list, not_1100_cont, not_240_cont):
 
 
 def get_container_dict(dates, disposal_list):
+    print("Getting container dictionary...\n")
     disposal_dict = {}
     for day in dates:
         disposal_dict[day] = {}
@@ -49,6 +50,5 @@ def get_container_dict(dates, disposal_list):
                         disposal_dict[disposal_day][container].append(streetname)
                     else:
                         disposal_dict[disposal_day].update({container: [streetname]})
-    print(f"Disposal dictionary received: \n {disposal_list}")
     return disposal_dict
 

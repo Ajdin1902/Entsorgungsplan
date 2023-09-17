@@ -24,20 +24,6 @@ extra_run = ["Von-Seeckt", "Lotte-Branz", "Dietrich", "Brunnleite", "Rauberstra"
              "Schwandorfer", "Hofmeisterstra", "enburgstra"]
 
 
-def get_disposal_solution_list(stadt, gemeinde):
-    disposal_list = get_disposal_data(stadt, gemeinde)
-    # solution_list_city = disposal_dict_city
-    #
-    # disposal_dict_region = get_disposal_data(gemeinde_page, )
-    # solution_list_region = disposal_dict_region
-    #
-    # solution_list = solution_list_city + solution_list_region
-
-    print(f"From Solution List from get_disposal_solution_list: \n \n"
-          f"{disposal_list}")
-    return disposal_list
-
-
 def get_disposal_data(stadt, gemeinde):
     try:
         driver.get(url="https://www.entsorgungsdaten.de/kalender/")
@@ -53,7 +39,7 @@ def get_disposal_data(stadt, gemeinde):
         driver.find_element(by=By.XPATH, value=f"//a[contains(text(), '{name}')]").click()
         streetname = driver.find_element(by=By.XPATH, value="//*[@id='contain']/div[2]/h1")
         streetname = [streetname.text.split("-")[1].split(" ")[1]]
-        print(f"streetname: {streetname} \n \n \n ")
+        print(f"streetname: {streetname} \n ")
         range_1 = 1
         if name in extra_run:
             range_2 = 5

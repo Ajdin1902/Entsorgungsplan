@@ -2,12 +2,6 @@ from datetime import datetime
 import numpy as np
 
 
-today = datetime.now()
-today_format = today.strftime("%A, the %d.%m")
-print(today)
-print(today_format)
-
-
 def get_month_days():
     # Get Weekday
     today = datetime.now().day
