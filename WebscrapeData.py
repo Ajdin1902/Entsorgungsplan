@@ -1,27 +1,14 @@
 import copy
-from selenium import webdriver
-from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.common.by import By
-from selenium.webdriver.chrome.service import Service as ChromeService
-from webdriver_manager.chrome import ChromeDriverManager
+from selenium.webdriver.chrome.service import Service
+from selenium import webdriver
 
-from GetDisposalDict import adjust_container_list, get_container_dict
-from GetMonth import get_month_days
-from WriteWithSheety import write_sheet
-
-chrome_options = Options()
-chrome_options.add_experimental_option("detach", False)
 chromes_driver_path = r"C:\Users\ChromeDriver\chromedriver.exe"
-
-driver = webdriver.Chrome(chromes_driver_path)
-
-# driver = webdriver.Chrome(service=ChromeService(ChromeDriverManager().install()))
+service = Service(executable_path=chromes_driver_path)
+driver = webdriver.Chrome(service=service)
 
 stadt_page = "https://www.entsorgungsdaten.de/kalender/"
 gemeinde_page = "https://www.entsorgungsdaten.de/landkreiskalender/"
-
-extra_run = ["Von-Seeckt", "Lotte-Branz", "Dietrich", "Brunnleite", "Rauberstra", "Roritzerstra",
-             "Schwandorfer", "Hofmeisterstra", "enburgstra"]
 
 
 def get_disposal_data(stadt, gemeinde):
@@ -40,13 +27,8 @@ def get_disposal_data(stadt, gemeinde):
         streetname = driver.find_element(by=By.XPATH, value="//*[@id='contain']/div[2]/h1")
         streetname = [streetname.text.split("-")[1].split(" ")[1]]
         print(f"streetname: {streetname} \n ")
-        range_1 = 1
-        if name in extra_run:
-            range_2 = 5
-        else:
-            range_2 = 4
 
-        for elem in range(range_1, range_2):
+        for elem in range(1, 5):
             # = Containernamen
             garbage_bin = driver.find_element(by=By.XPATH,
                                               value=f"//*[@id='contain']/div[2]/form/div[1]/h2[{elem}]")

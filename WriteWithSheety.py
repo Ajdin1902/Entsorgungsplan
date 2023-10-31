@@ -35,7 +35,7 @@ def write_sheet(days, disposal_dict):
     print("Writing in Sheety... \n")
     today = datetime.now()
     for index, day in enumerate(days):
-        dayDate = today.replace(day=int(day.split(".")[0]))
+        dayDate = today.replace(day=int(day.split(".")[0]), month=int(day.split(".")[1]))
         day_format = datetime.strftime(dayDate, "%A, %d.%m")
         print(f"Length of Days: {len(days)}")
         if (index + 2) <= len(days):
@@ -46,6 +46,8 @@ def write_sheet(days, disposal_dict):
             next_day = days[index + 1]
             if day_name == "Sonntag" and "Fischmarkt" not in disposal_dict[next_day][RestmuellBig]:
                 disposal_dict[next_day].update({RestmuellNormal: ["Fischmarkt"]})
+            if day_name == "Montag":
+                disposal_dict[next_day].update({RestmuellNormal: ["Hofmeisterstra, Agnes"]})
             sheet_inputs = {
                 "sheet1": {
                     "date": day_format,
@@ -65,8 +67,8 @@ def write_sheet(days, disposal_dict):
             }
 
             print(sheet_inputs["sheet1"].values())
-          # sheet_response = requests.post(url=SHEETY_POST, json=sheet_inputs)
-          # sheet_response.raise_for_status()
+            sheet_response = requests.post(url=SHEETY_POST, json=sheet_inputs)
+            sheet_response.raise_for_status()
             print(f"Sheet inputs: {sheet_inputs}")
 
 

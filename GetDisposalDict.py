@@ -21,9 +21,9 @@ def adjust_container_list(disposal_list, not_1100_cont, not_240_cont):
         elif streetname == "Lotte":
             address["Lotte-Branz"] = copy.deepcopy(address[streetname])
             address.pop(streetname)
-
         elif streetname == "Fischmarkt":
             address[streetname].pop("Papiertonne")
+            address[streetname].pop("Wertstoffsäcke")
         elif streetname == "Von":
             address["Von-Seeckt"] = copy.deepcopy(address[streetname])
             address.pop(streetname)
