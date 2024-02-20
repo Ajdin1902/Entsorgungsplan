@@ -1,33 +1,20 @@
 from datetime import datetime
-import numpy as np
+import pandas as pd
 
 
 def get_month_days():
-    # Get Weekday
-    today = datetime.now().day
-    current_month = datetime.now().month
-    current_year = datetime.now().year
-    next_month = current_month + 1
+    year_selection = datetime.now().year
+    month_start = datetime.now().month
+    month_end = month_start + 1
 
-    if 20 < today <= 31:
-        current_month = current_month + 1
-        next_month = next_month + 1
+    start_date = datetime.strptime(f"{year_selection}-{month_start}-1", "%Y-%m-%d")
+    end_date = datetime.strptime(f"{year_selection}-{month_end}-1", "%Y-%m-%d")
 
-    if len(str(next_month)) == 1:
-        current_month = "0" + str(current_month)
-        next_month = "0" + str(next_month)
-    elif len(str(current_month)) == 1 and len(str(next_month)) == 2:
-        current_month = "0" + str(current_month)
+    # difference between each date. D means one day
+    D = 'D'
 
-    if current_month == 12:
-        next_year = current_year + 1
-        next_month = "01"
-        month_days = (np.arange(f'{current_year}-{current_month}', f'{next_year}-{next_month}',
-                                dtype='datetime64[D]')).tolist()
-
-    month_days = (np.arange(f'{current_year}-{current_month}', f'{current_year}-{next_month}',
-                            dtype='datetime64[D]')).tolist()
-
-    month_list = [day.strftime("%d.%m") for day in month_days]
-    print(month_list)
+    date_list = pd.date_range(start_date, end_date, freq=D)
+    print(f"Creating list of dates starting from {start_date} to {end_date}")
+    print(date_list.strftime("%d.%m"))
+    month_list = date_list.strftime("%d.%m")
     return month_list

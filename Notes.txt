@@ -1,0 +1,19 @@
+1. Change Get Months List
+    - More Stable in terms of no adjustments for every month
+
+
+2. Get Weißenburgstraße
+    - With ß in name
+
+
+
+3. Clarity!
+    - Readability of functions, Dictionaries, Results, etc.
+
+
+4. Adjust last write in Sheet
+    - Trim Whitespaces
+    - No new lines
+
+
+5. More commenting of code throughout project

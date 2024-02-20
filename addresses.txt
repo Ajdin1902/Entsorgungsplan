@@ -6,10 +6,10 @@ Hofmeisterstra,
 Isonzo,
 Lederergasse,
 Lotte-Branz,
-Silbernagelgasse,
+Silbernagel,
 Rauberstra,
 Roritzerstra,
-Schwandorfer,
 Schlettst,
+Schwandorfer,
 Von-Seeckt,
-enburgstra
+Weißenburg
