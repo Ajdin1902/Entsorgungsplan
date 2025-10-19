@@ -1,15 +1,17 @@
-Agnes-P,
-Brunnleite,
-Dietrich,
-Fischmarkt,
-Hofmeisterstra,
-Isonzo,
-Lederergasse,
-Lotte-Branz,
-Silbernagel,
-Rauberstra,
-Roritzerstra,
-Schlettst,
-Schwandorfer,
-Von-Seeckt,
-Weißenburg
+Agnes-Pütreich-Straße
+Dietrich-Bonhoeffer-Straße
+Englburgerstraße
+Fischmarkt
+Guttensteinweg
+Hofmeisterstraße
+Isonzo
+Lederergasse
+Lotte-Branz-Straße
+Rauberstraße
+Roritzerstraße
+Schlettstädter Straße
+Schwandorfer Straße
+Silbernagelgasse
+Weißenburgstraße
+Wöhrdstraße
+Von-Seeckt-Straße

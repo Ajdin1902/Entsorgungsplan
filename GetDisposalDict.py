@@ -22,6 +22,11 @@ def adjust_container_list(disposal_list, not_1100_cont, not_240_cont):
         if streetname in not_240_cont:
             address[streetname].pop(RESTMUELL)
 
+        if "Rest" in streetname:
+            streetnameNew = streetname.replace("Rest", "")
+            address[streetnameNew] = copy.deepcopy(address[streetname])
+            address.pop(streetname)
+
         if streetname == "Rauberstraße":
             address["Oberisling"] = copy.deepcopy(address[streetname])
             address.pop(streetname)
@@ -31,18 +36,9 @@ def adjust_container_list(disposal_list, not_1100_cont, not_240_cont):
         elif streetname == "Fischmarkt":
             address[streetname].pop("Papiertonne")
             address[streetname].pop(GELBERSACK)
-        elif streetname == "Von-Seeckt-Straße Rest":
-            address["Von-Seeckt"] = copy.deepcopy(address[streetname])
-            address.pop(streetname)
         elif streetname == "Schlettstädter Straße":
             address["Memeler Straße"] = copy.deepcopy(address[streetname])
             address.pop(streetname)
-        elif streetname == "Schwandorfer Straße Rest":
-            address["Schwandorfer"] = copy.deepcopy(address[streetname])
-            address.pop(streetname)
-            #     elif streetname == "Lotte-Branz-Straße":
-            #         address["Lotte-Branz"] = copy.deepcopy(address[streetname])
-            #         address.pop(streetname)
     return disposal_list
 
 
@@ -51,17 +47,18 @@ def get_container_dict(dates, disposal_list):
     disposal_dict = {}
     for day in dates:
         disposal_dict[day] = {}
+    print(f"Disposal dict keys: {disposal_dict.keys()}")
 
     for address in disposal_list:
         streetname = next(iter(address))
         cont = address[streetname]
         for container in cont.keys():
             for date in address[streetname][container]:
-                disposal_day = ".".join([date.split(".")[0].strip(), date.split(".")[1]])
-                if disposal_day in str(disposal_dict.keys()):
-                    if container in disposal_dict[disposal_day]:
-                        disposal_dict[disposal_day][container].append(streetname)
+                date = str(date).strip()
+                if date in disposal_dict:
+                    if container in disposal_dict[date]:
+                        disposal_dict[date][container].append(streetname)
                     else:
-                        disposal_dict[disposal_day].update({container: [streetname]})
+                        disposal_dict[date].update({container: [streetname]})
     return disposal_dict
 

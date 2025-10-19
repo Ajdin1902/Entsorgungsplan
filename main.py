@@ -1,23 +1,18 @@
 # -*- coding: utf-8 -*-
-import pprint
-from datetime import datetime
-import pandas as pd
-
 from GetDisposalDict import get_container_dict, adjust_container_list
 from GetMonth import get_month_days
 from WebscrapeData import get_disposal_data
 from WriteWithSheety import write_sheet
 
-pp = pprint.PrettyPrinter()
+with open("addresses.txt", 'r', encoding='utf-8') as file:
+    addresses_list = file.read().splitlines()
 
-with open("addresses.txt", 'r') as file:
-    addresses = file.read().splitlines()
-    addresses_list = [line.replace(',', '') for line in addresses]
+with open("240_List.txt", "r", encoding='utf-8') as file:
+    not_240_list = file.read().splitlines()
 
+with open("1100_list.txt", "r", encoding='utf-8') as file:
+    not_1100_cont_list = file.read().splitlines()
 
-not_1100_cont_list = ["Rauberstraße", "Schwandorfer Straße Rest", "Brunnleite", "Dietrich-Bonhoeffer-Straße",
-                      "Lotte-Branz-Straße", "Roritzerstraße"]
-not_240_list = ["Fischmarkt", "Von-Seeckt-Straße Rest", "Hofmeisterstraße", "Weißenburgstraße", "Agnes-Pütreich-Straße"]
 
 if __name__ == '__main__':
     MonthDates = get_month_days()

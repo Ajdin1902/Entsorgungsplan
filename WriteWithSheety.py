@@ -1,9 +1,5 @@
 from datetime import datetime, timedelta
-
 import requests
-import json
-
-from GetMonth import get_month_days
 
 SHEETY_POST = "https://api.sheety.co/4addbbf1b27cef20c76905fe18082bda/container/sheet1"
 SHEETY_GET = "https://api.sheety.co/4addbbf1b27cef20c76905fe18082bda/container/sheet1"
@@ -13,6 +9,8 @@ RestmuellBig = "große Restmülltonne"
 Papiertonne = "Papiertonne"
 Wertstoff = "Gelber Sack"
 Biotonne = "Biotonne"
+
+day_exceptions_list = ["Sonntag", "Donnerstag"]
 
 translation_dict = {
     "Sunday": "Sonntag",
@@ -28,24 +26,20 @@ translation_dict = {
 def write_sheet(days, disposal_dict):
     print("Writing in Sheety... \n")
     print(f"Length of Days: {len(days)}")
-    today = datetime.now()
     for index, day in enumerate(days):
-
-        #dayDate = today.replace(day=int(day.split(".")[0]), month=int(day.split(".")[1]))
-        dayDate = today + timedelta(days=1)
-        dayDate = dayDate.replace(day=int(day.split(".")[0]))
+        dayDate = datetime.strptime(day, "%d.%m.%Y")
         day_format = datetime.strftime(dayDate, "%A, %d.%m")
-
         if (index + 2) <= len(days):
             print(f"Index: {index}")
             day_name = translation_dict[day_format.split(",")[0]]
             day_date = day_format.split(", ")[1]
-            day_format = day_name + ", " + day_date
+            day_name_end = day_name + ", " + day_date
             next_day = days[index + 1]
-
+            if day_name in day_exceptions_list:
+                add_street_exceptions(day_name, next_day, disposal_dict)
             sheet_inputs = {
                 "sheet1": {
-                    "date": day_format,
+                    "date": day_name_end,
                     "restraus": " ".join(
                         [" ".join(disposal_dict[next_day].get(RestmuellSmall, "")),
                          " ".join(disposal_dict[next_day].get(RestmuellBig, ""))]),
@@ -58,11 +52,21 @@ def write_sheet(days, disposal_dict):
                     "wertrein": " ".join(disposal_dict[day].get(Wertstoff, ""))
                 }
             }
-
             print(sheet_inputs["sheet1"].values())
-          #  sheet_response = requests.post(url=SHEETY_POST, json=sheet_inputs)
-          #  sheet_response.raise_for_status()
+            rowEntry = 0
+            for key in sheet_inputs["sheet1"]:
+                if not sheet_inputs["sheet1"][key] or sheet_inputs["sheet1"][key] == ' ':
+                    continue
+                rowEntry += 1
+
+            if rowEntry <= 1:
+                continue
+
+            sheet_response = requests.post(url=SHEETY_POST, json=sheet_inputs)
+            sheet_response.raise_for_status()
             print(f"Sheet inputs: {sheet_inputs}\n")
+
+    print("Done")
 
 
 def delete_data(rows):
@@ -70,3 +74,37 @@ def delete_data(rows):
         requests.delete(
             url=f"https://api.sheety.co/4addbbf1b27cef20c76905fe18082bda/container/sheet1/{row}")
     print("Object deleted.")
+
+
+def add_street_exceptions(day_name, next_day, disposal_Dictionary):
+    if day_name == "Sonntag":
+        if RestmuellBig in disposal_Dictionary[next_day].keys():
+            disposal_Dictionary[next_day][RestmuellBig].append("Fischmarkt")
+        else:
+            disposal_Dictionary[next_day][RestmuellBig] = list(["Fischmarkt"])
+
+    elif day_name == "Donnerstag":
+        if RestmuellBig in disposal_Dictionary[next_day].keys():
+            disposal_Dictionary[next_day][RestmuellBig].append("Strassackerweg")
+        else:
+            disposal_Dictionary[next_day][RestmuellBig] = list(["Strassackerweg"])
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

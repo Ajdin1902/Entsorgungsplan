@@ -1,10 +1,5 @@
-1. Change Get Months List
-    - More Stable in terms of no adjustments for every month
-
-
 2. Get Weißenburgstraße
     - With ß in name
-
 
 
 3. Clarity!

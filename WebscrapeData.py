@@ -1,6 +1,7 @@
 import copy
 import time
 
+import selenium
 from selenium.common import NoSuchElementException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.chrome.service import Service
@@ -19,7 +20,7 @@ driver = webdriver.Chrome(service=service, options=options)
 
 stadt_page = "https://awido.cubefour.de/Customer/regensburg/mobile/#load"
 gemeinde_page = "https://www.entsorgungsdaten.de/landkreiskalender/"
-month = datetime.now().month + 1
+month = datetime.now().month + 2
 
 
 def get_disposal_data(stadt):
@@ -34,7 +35,17 @@ def get_disposal_data(stadt):
     disposal_dict = {}
 
     for name in stadt:
-        driver.find_element(by=By.XPATH, value="/html/body/div[15]/div[2]/div[3]/div[2]/div").click()
+        WebDriverWait(driver, delay).until(
+            lambda x: x.find_element(by=By.XPATH, value="/html/body/div[15]/div[2]/div[3]/div[2]/div"))
+        try:
+            driver.find_element(by=By.XPATH, value="/html/body/div[15]/div[2]/div[3]/div[2]/div").click()
+        except selenium.common.exceptions.ElementClickInterceptedException:
+            print("First click did not work. Refreshing...")
+            driver.refresh()
+            WebDriverWait(driver, delay).until(
+                lambda x: x.find_element(by=By.XPATH, value="/html/body/div[15]/div[2]/div[3]/div[2]/div"))
+            driver.find_element(by=By.XPATH, value="/html/body/div[15]/div[2]/div[3]/div[2]/div").click()
+
         input_street = driver.find_element(by=By.XPATH, value="/html/body/div[15]/div[2]/div[3]/div[2]/div/div/select")
         time.sleep(2)
         input_street.send_keys(name)
@@ -50,7 +61,6 @@ def get_disposal_data(stadt):
             lambda x: x.find_element(by=By.XPATH, value="/html/body/div[1]/div[4]/div/ul/li[2]/a/span"))
         driver.find_element(by=By.XPATH, value="/html/body/div[1]/div[4]/div/ul/li[2]/a/span").click()
         time.sleep(3)
-
 
         # Alle Termine select
         WebDriverWait(driver, delay).until(
@@ -70,14 +80,12 @@ def get_disposal_data(stadt):
                 month_selected = int(date.text.split(".")[1])
                 if month < month_selected:
                     transaction = False
-                    continue
             except NoSuchElementException:
                 transaction = False
-                continue
 
         streetname = driver.find_element(by=By.XPATH, value=f"/html/body/div[16]/div[2]/table/tbody/tr[1]/td["
                                                             f"2]/span[3]").text
-        streetname = [streetname.split(",")[1].strip()]
+        streetname = streetname.split(",")[1].strip()
         print(f"Streetname: {streetname} \n")
 
         for i in range(1, counter - 1):
@@ -93,9 +101,9 @@ def get_disposal_data(stadt):
 
         print("Adding data to disposal dict.")
         disposal_dict_deepcopy = copy.deepcopy(disposal_dict)
-        disposal_dict_deepcopy = disposal_dict_deepcopy.fromkeys(streetname, disposal_dict_deepcopy)
+        disposal_dict_deepcopy = disposal_dict_deepcopy.fromkeys([streetname], disposal_dict_deepcopy)
         solution_list.append(disposal_dict_deepcopy)
-        print("Data added to disposal dict.")
+        print("Data added to solution list.")
 
         WebDriverWait(driver, delay).until(
             lambda x: x.find_element(by=By.XPATH, value="/html/body/div[16]/div[3]/div/ul/li[1]/a/span"))
