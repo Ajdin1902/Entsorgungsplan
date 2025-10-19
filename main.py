@@ -16,7 +16,11 @@ with open("1100_list.txt", "r", encoding='utf-8') as file:
 
 if __name__ == '__main__':
     MonthDates = get_month_days()
+<<<<<<< HEAD
     DisposalListTemp = get_disposal_data(stadt=addresses_list)
+=======
+    DisposalListTemp = get_disposal_data(stadt=addresses_list, gemeinde=gemeinden_list)
+>>>>>>> 41675da (Adjusted function calls and date formats)
     DisposalListAdjusted = adjust_container_list(DisposalListTemp, not_1100_cont=not_1100_cont_list,
                                                  not_240_cont=not_240_list)
     DisposalDict = get_container_dict(MonthDates, DisposalListAdjusted)

@@ -1,5 +1,10 @@
+<<<<<<< HEAD
 from datetime import datetime, timedelta
 import pandas as pd
+=======
+from datetime import datetime
+import numpy as np
+>>>>>>> 41675da (Adjusted function calls and date formats)
 
 
 def get_month_days():

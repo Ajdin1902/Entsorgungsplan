@@ -59,6 +59,10 @@ def get_container_dict(dates, disposal_list):
                     if container in disposal_dict[date]:
                         disposal_dict[date][container].append(streetname)
                     else:
+<<<<<<< HEAD
                         disposal_dict[date].update({container: [streetname]})
+=======
+                        disposal_dict[disposal_day].update({container: [streetname]})
+>>>>>>> 41675da (Adjusted function calls and date formats)
     return disposal_dict
 

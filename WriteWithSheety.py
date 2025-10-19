@@ -25,18 +25,32 @@ translation_dict = {
 
 def write_sheet(days, disposal_dict):
     print("Writing in Sheety... \n")
+<<<<<<< HEAD
     print(f"Length of Days: {len(days)}")
+=======
+    today = datetime.now()
+>>>>>>> 41675da (Adjusted function calls and date formats)
     for index, day in enumerate(days):
         dayDate = datetime.strptime(day, "%d.%m.%Y")
         day_format = datetime.strftime(dayDate, "%A, %d.%m")
+        print(f"Length of Days: {len(days)}")
         if (index + 2) <= len(days):
             print(f"Index: {index}")
+<<<<<<< HEAD
             day_name = translation_dict[day_format.split(",")[0]]
+=======
+            day_name = translate_weekday(day_format.split(",")[0])
+>>>>>>> 41675da (Adjusted function calls and date formats)
             day_date = day_format.split(", ")[1]
             day_name_end = day_name + ", " + day_date
             next_day = days[index + 1]
+<<<<<<< HEAD
             if day_name in day_exceptions_list:
                 add_street_exceptions(day_name, next_day, disposal_dict)
+=======
+            if day_name == "Sonntag" and "Fischmarkt" not in disposal_dict[next_day][RestmuellBig]:
+                disposal_dict[next_day].update({RestmuellNormal: ["Fischmarkt"]})
+>>>>>>> 41675da (Adjusted function calls and date formats)
             sheet_inputs = {
                 "sheet1": {
                     "date": day_name_end,
@@ -59,6 +73,7 @@ def write_sheet(days, disposal_dict):
                     continue
                 rowEntry += 1
 
+<<<<<<< HEAD
             if rowEntry <= 1:
                 continue
 
@@ -67,6 +82,12 @@ def write_sheet(days, disposal_dict):
             print(f"Sheet inputs: {sheet_inputs}\n")
 
     print("Done")
+=======
+            print(sheet_inputs["sheet1"].values())
+          # sheet_response = requests.post(url=SHEETY_POST, json=sheet_inputs)
+          # sheet_response.raise_for_status()
+            print(f"Sheet inputs: {sheet_inputs}")
+>>>>>>> 41675da (Adjusted function calls and date formats)
 
 
 def delete_data(rows):

@@ -23,7 +23,11 @@ gemeinde_page = "https://www.entsorgungsdaten.de/landkreiskalender/"
 month = datetime.now().month + 2
 
 
+<<<<<<< HEAD
 def get_disposal_data(stadt):
+=======
+def get_disposal_data(stadt, gemeinde):
+>>>>>>> 41675da (Adjusted function calls and date formats)
     try:
         driver.get(url=stadt_page)
     except ConnectionError:
@@ -35,8 +39,37 @@ def get_disposal_data(stadt):
     disposal_dict = {}
 
     for name in stadt:
+<<<<<<< HEAD
         WebDriverWait(driver, delay).until(
             lambda x: x.find_element(by=By.XPATH, value="/html/body/div[15]/div[2]/div[3]/div[2]/div"))
+=======
+        disposal_dict.clear()
+        driver.find_element(by=By.XPATH, value=f"//a[contains(text(), '{name}')]").click()
+        streetname = driver.find_element(by=By.XPATH, value="//*[@id='contain']/div[2]/h1")
+        streetname = [streetname.text.split("-")[1].split(" ")[1]]
+        print(f"streetname: {streetname} \n ")
+        range_1 = 1
+        if name in extra_run:
+            range_2 = 5
+        else:
+            range_2 = 4
+
+        for elem in range(range_1, range_2):
+            # = Containernamen
+            garbage_bin = driver.find_element(by=By.XPATH,
+                                              value=f"//*[@id='contain']/div[2]/form/div[1]/h2[{elem}]")
+            # = Entsorgungsdatum
+            date = driver.find_elements(by=By.XPATH, value=f"//*[@id='contain']/div[2]/form/div[1]/dl[{elem}]/dd")
+            disposal_dict[garbage_bin.text] = [data.text for data in date]
+
+        disposal_dict_deepcopy = copy.deepcopy(disposal_dict)
+        disposal_dict_deepcopy = disposal_dict_deepcopy.fromkeys(streetname, disposal_dict_deepcopy)
+        solution_list.append(disposal_dict_deepcopy)
+        driver.back()
+
+    disposal_dict.clear()
+    for cityname in gemeinde:
+>>>>>>> 41675da (Adjusted function calls and date formats)
         try:
             driver.find_element(by=By.XPATH, value="/html/body/div[15]/div[2]/div[3]/div[2]/div").click()
         except selenium.common.exceptions.ElementClickInterceptedException:
